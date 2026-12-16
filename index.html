@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b1026">
+<meta name="description" content="星眠之境：一封来自梦境的生日邀请函。">
+<title>星眠之境 · 生日邀请</title>
+<link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b1026'/%3E%3Cpath d='M8 2l1.6 4.4L14 8l-4.4 1.6L8 14 6.4 9.6 2 8l4.4-1.6z' fill='%23ffe9a3'/%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="星眠之境">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="512x512" href="icons/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/style.css?v=202612151050">
+</head>
+<body>
+<noscript><div class="noscript">这个梦境需要 JavaScript 才能打开。</div></noscript>
+
+<div id="app">
+
+  <!-- ========== P1 标题页 ========== -->
+  <section class="screen is-active" id="screen-title" aria-label="标题页">
+    <canvas class="starfield" id="stars-title" aria-hidden="true"></canvas>
+    <div class="title-door" aria-hidden="true"></div>
+    <div class="title-inner">
+      <p class="eyebrow">一封来自梦境的邀请函</p>
+      <h1 class="site-title">星眠之境</h1>
+      <p class="site-sub" id="title-sub">给 小明 的生日特别篇</p>
+      <button class="btn btn-gold btn-main" id="btn-open" type="button">拆开邀请函</button>
+      <p class="title-foot">建议戴上耳机，关掉灯 · 全程约 10 分钟</p>
+      <p class="title-returning" id="title-returning" hidden>你又回到这里了。蛋糕还热着。</p>
+    </div>
+  </section>
+
+  <!-- ========== P2 选择页 ========== -->
+  <section class="screen" id="screen-choice" aria-label="梦境邀请函">
+    <div class="letter-wrap">
+      <div class="letter">
+        <p class="letter-mark" aria-hidden="true">✦</p>
+        <p class="letter-to" id="letter-to">小明：</p>
+        <p>今天是你的生日，生日快乐。</p>
+        <p>你的朋友轩桑，想邀请你进入梦境世界，为你庆祝这一天。</p>
+        <p>那里有一片会发光的森林，和一个总想让人忘记生日的家伙。</p>
+        <p class="letter-ask">你愿意来吗？</p>
+
+        <div class="choice-list">
+          <button class="btn btn-choice btn-quiet" id="btn-story" type="button">
+            <span class="choice-main">直接看结局</span>
+            <span class="choice-sub">先听我把这个故事讲完</span>
+          </button>
+          <button class="btn btn-choice btn-gold" id="btn-game" type="button">
+            <span class="choice-main">一起进入梦境世界</span>
+            <span class="choice-sub">这一次，我们并肩走一趟</span>
+          </button>
+        </div>
+        <p class="letter-foot">随时可以回头，梦境不会关门。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P3 文字故事页 ========== -->
+  <section class="screen screen-scroll" id="screen-story" aria-label="那个梦的完整版">
+    <button class="btn-round btn-mute-story" id="btn-mute-story" type="button" aria-label="音乐开关">
+      <span class="mute-icon" aria-hidden="true">♪</span>
+    </button>
+    <div class="story-page">
+      <header class="story-head">
+        <p class="eyebrow">那个梦的完整版</p>
+        <h2>如果你只想听故事，这里是全部。</h2>
+      </header>
+      <div id="story-body"></div>
+      <p class="story-fin">—— 完 ——</p>
+      <div class="story-card">
+        <p>这段路，我替你先讲了一遍。真正的梦，要不要一起走一趟？</p>
+        <div class="story-card-btns">
+          <button class="btn btn-gold" id="btn-story-to-game" type="button">一起进入梦境</button>
+          <button class="btn btn-ghost" id="btn-story-ending" type="button">查看生日祝福</button>
+          <button class="btn btn-ghost" id="btn-story-home" type="button">回到开头</button>
+        </div>
+      </div>
+      <p class="story-foot">星眠之境 · {{year}}</p>
+    </div>
+  </section>
+
+  <!-- ========== P4 游戏页 ========== -->
+  <section class="screen" id="screen-game" aria-label="星眠之境游戏">
+    <div class="game-shell">
+
+      <div class="hud-bar">
+        <div class="hud-left">
+          <div class="hp-wrap" id="hp-wrap">
+            <img class="hud-icon" id="icon-heart" alt="生命" width="16" height="16">
+            <div class="hp-track" id="hp-track">
+              <div class="hp-fill" id="hp-fill"></div>
+              <div class="hp-ghost" id="hp-ghost"></div>
+            </div>
+          </div>
+          <div class="star-wrap" title="星光：收集 20 颗后长出翅膀">
+            <img class="hud-icon" id="icon-star" alt="星光" width="14" height="14">
+            <span id="star-count">0</span>
+          </div>
+          <div class="reso-wrap" id="reso-wrap" title="共鸣：攒满后攻击会与轩桑合击">
+            <span class="reso-label">共鸣</span>
+            <div class="reso-track"><div class="reso-fill" id="reso-fill"></div></div>
+          </div>
+          <div class="guard-badge" id="guard-badge" hidden>
+            <img class="hud-icon" id="icon-shield" alt="守护" width="14" height="14">
+            <span>守护</span>
+          </div>
+          <div class="wing-badge" id="wing-badge" hidden title="梦幻之翼：空中第三次按跳">
+            <img class="hud-icon" id="icon-wing" alt="梦幻之翼" width="14" height="14">
+            <span>翼</span>
+          </div>
+          <div class="sword-badge" id="sword-badge" hidden title="神圣之剑">
+            <img class="hud-icon" id="icon-sword-hud" alt="神圣之剑" width="14" height="14">
+            <span>圣剑</span>
+          </div>
+        </div>
+        <div class="hud-right">
+          <button class="btn-hud" id="btn-mute-game" type="button" aria-label="静音"><span id="mute-glyph">♪</span></button>
+          <button class="btn-hud" id="btn-pause-game" type="button" aria-label="暂停"><span class="pause-glyph" aria-hidden="true"></span></button>
+        </div>
+      </div>
+
+      <div class="game-frame" id="game-frame">
+        <canvas id="game" width="480" height="270" aria-label="星眠之境游戏画面"></canvas>
+        <div class="boss-bar" id="boss-bar" hidden>
+          <div class="boss-fill" id="boss-fill"></div>
+        </div>
+        <div id="bubbles" aria-live="polite"></div>
+        <div class="area-banner" id="banner" aria-live="polite">
+          <div class="banner-name" id="banner-name"></div>
+          <div class="banner-sub" id="banner-sub"></div>
+        </div>
+        <div class="screen-flash" id="screen-flash" aria-hidden="true"></div>
+        <div class="pause-panel" id="pause-panel" hidden>
+          <div class="pause-card">
+            <h3>梦里也可以歇一会儿</h3>
+            <button class="btn btn-gold" id="btn-resume" type="button">继续</button>
+            <button class="btn btn-ghost" id="btn-mute-pause" type="button">静音</button>
+            <button class="btn btn-ghost btn-danger" id="btn-quit" type="button">回到第一页</button>
+            <p class="pause-note" id="quit-confirm" hidden>确认离开梦境？本局进度不会保存。</p>
+            <div class="pause-keys">
+              <p>← → 移动　空格 跳跃（二段跳）　J 攻击　L 共鸣合击</p>
+              <p>Esc / P 暂停　M 静音</p>
+              <p>三连击挥出月环 · 命中积攒共鸣</p>
+              <p>星光 20 颗后羽化长翼；二段跳后长按跳跃飞行（2 秒，落地重置）</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="touch-deck" id="touch-controls" hidden>
+        <div class="touch-side touch-left">
+          <button class="touch-btn" data-action="left" type="button" aria-label="向左">◀</button>
+          <button class="touch-btn" data-action="right" type="button" aria-label="向右">▶</button>
+        </div>
+        <div class="touch-side touch-right">
+          <button class="touch-btn touch-special" data-action="special" type="button" aria-label="共鸣合击">合</button>
+          <div class="touch-main">
+            <button class="touch-btn touch-jump" data-action="jump" type="button" aria-label="跳跃">跳</button>
+            <button class="touch-btn touch-atk" data-action="attack" type="button" aria-label="攻击">✦</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="ctl-hint" id="ctl-hint">← → 移动　空格 跳跃　J 攻击　（触屏点按画面即可攻击）</p>
+    </div>
+  </section>
+
+  <!-- ========== P5 生日祝福结局页 ========== -->
+  <section class="screen screen-scroll" id="screen-ending" aria-label="生日祝福">
+    <div class="dawn" aria-hidden="true"></div>
+    <div class="ending-inner">
+      <p class="eyebrow">梦境第 0 号档案 · 结局</p>
+      <h2 class="ending-title" id="ending-title">小明，生日快乐！</h2>
+      <p class="ending-sub" id="ending-sub">神之生日蛋糕，已签收。</p>
+
+      <div class="cake-stage">
+        <canvas id="cake" width="360" height="288" aria-label="神之生日蛋糕"></canvas>
+        <div class="cake-glow" aria-hidden="true"></div>
+      </div>
+
+      <div class="blow-area" id="blow-area">
+        <p class="blow-tip" id="blow-tip">闭上眼睛，许个愿，然后吹灭蜡烛。</p>
+        <button class="btn btn-gold btn-blow" id="btn-blow" type="button">呼——</button>
+        <button class="link-quiet" id="btn-skip-blow" type="button">跳过许愿，直接读信</button>
+      </div>
+
+      <div class="ending-letter" id="ending-letter" hidden>
+        <div class="letter card-letter">
+          <p class="letter-to" id="letter-to-ending">致小明：</p>
+          <div id="ending-letter-lines"></div>
+          <p class="letter-sign" id="letter-sign">—— 轩桑</p>
+        </div>
+        <div class="stats" id="ending-stats">
+          <p id="stat-stars">你收集了 0 颗星光，它们都记得你的愿望。</p>
+          <p id="stat-deaths">这一次，你一次都没有跌倒。</p>
+          <p id="stat-flowers" hidden></p>
+        </div>
+      </div>
+
+      <div class="ending-actions">
+        <button class="btn btn-gold" id="btn-replay" type="button">再走一遍梦境</button>
+        <button class="btn btn-ghost" id="btn-reread" type="button">重读文字版</button>
+        <button class="btn btn-ghost" id="btn-home" type="button">回到第一页</button>
+      </div>
+      <p class="ending-foot" id="ending-foot">用整个梦做成的礼物 · 轩桑 献给 小明 · 2026</p>
+    </div>
+    <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+  </section>
+
+  <div id="fade" class="fade" aria-hidden="true"></div>
+</div>
+
+<script src="js/config.js?v=202612151050"></script>
+<script src="js/utils.js?v=202612151050"></script>
+<script src="js/audio.js?v=202612151050"></script>
+<script src="js/art.js?v=202612151050"></script>
+<script src="js/levels.js?v=202612151050"></script>
+<script src="js/story.js?v=202612151050"></script>
+<script src="js/dialogue.js?v=202612151050"></script>
+<script src="js/game/entities.js?v=202612151050"></script>
+<script src="js/game/scenes.js?v=202612151050"></script>
+<script src="js/game/hud.js?v=202612151050"></script>
+<script src="js/ui.js?v=202612151050"></script>
+<script src="js/main.js?v=202612151050"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
